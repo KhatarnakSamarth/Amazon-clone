@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { LayoutGrid, List, SlidersHorizontal, X } from 'lucide-react';
+import { LayoutGrid, List, Scale, SlidersHorizontal, X } from 'lucide-react';
 import { ALL_BRANDS, ALL_PRODUCTS } from '../data/products';
 import { CATEGORIES } from '../data/categories';
 import ProductCard from '../components/ProductCard';
@@ -9,11 +9,13 @@ import StarRating from '../components/StarRating';
 import PrimeBadge from '../components/PrimeBadge';
 import { formatPrice } from '../utils/formatters';
 import { useCart } from '../context/CartContext';
+import { useCompare } from '../context/CompareContext';
 import { useToast } from '../context/ToastContext';
 
 const SearchResults = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { addToCart } = useCart();
+  const { isInCompare, toggleCompare } = useCompare();
   const { showToast } = useToast();
 
   const query = searchParams.get('q') || '';
@@ -373,16 +375,34 @@ const SearchResults = () => {
                           </span>
                         )}
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          addToCart(product, 1);
-                          showToast('Added to cart!', 'success');
-                        }}
-                        className="rounded-full bg-[#ffd814] hover:bg-[#f7ca00] px-4 py-1.5 text-xs font-medium text-[#0f1111] cursor-pointer"
-                      >
-                        Add to Cart
-                      </button>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const { added, limitReached } = toggleCompare(product);
+                            if (limitReached) showToast('Max 4 products can be compared.', 'error');
+                            else showToast(added ? 'Added to Compare' : 'Removed from Compare', 'info');
+                          }}
+                          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium cursor-pointer ${
+                            isInCompare(product.id)
+                              ? 'border-[#007185] bg-[#007185] text-white'
+                              : 'border-gray-300 bg-white text-[#0f1111] hover:bg-gray-50'
+                          }`}
+                        >
+                          <Scale className="w-3.5 h-3.5" />
+                          {isInCompare(product.id) ? 'Comparing' : 'Compare'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            addToCart(product, 1);
+                            showToast('Added to cart!', 'success');
+                          }}
+                          className="rounded-full bg-[#ffd814] hover:bg-[#f7ca00] px-4 py-1.5 text-xs font-medium text-[#0f1111] cursor-pointer"
+                        >
+                          Add to Cart
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </article>
