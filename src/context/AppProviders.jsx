@@ -4,6 +4,7 @@ import { AuthProvider } from './AuthContext';
 import { CartProvider } from './CartContext';
 import { WishlistProvider } from './WishlistContext';
 import { OrderProvider } from './OrderContext';
+import { CompareProvider } from './CompareContext';
 
 export const AppProviders = ({ children }) => {
   return (
@@ -11,7 +12,9 @@ export const AppProviders = ({ children }) => {
       <AuthProvider>
         <CartProvider>
           <WishlistProvider>
-            <OrderProvider>{children}</OrderProvider>
+            <CompareProvider>
+              <OrderProvider>{children}</OrderProvider>
+            </CompareProvider>
           </WishlistProvider>
         </CartProvider>
       </AuthProvider>
