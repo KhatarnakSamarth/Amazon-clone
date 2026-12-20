@@ -6,6 +6,7 @@ import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { formatPrice } from '../utils/formatters';
 import StarRating from '../components/StarRating';
+import ProductImage from '../components/ProductImage';
 
 const Wishlist = () => {
   const { wishlist, removeFromWishlist } = useWishlist();
@@ -54,7 +55,7 @@ const Wishlist = () => {
                   to={`/product/${item.id}`}
                   className="aspect-square overflow-hidden rounded bg-gray-50 mb-3"
                 >
-                  <img
+                  <ProductImage
                     src={item.image}
                     alt={item.title}
                     className="h-full w-full object-cover"
