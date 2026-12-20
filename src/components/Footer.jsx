@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Globe } from 'lucide-react';
+import { Globe, Moon, Sun } from 'lucide-react';
 import logo from '../assets/logo.png';
+import { useTheme } from '../context/ThemeContext';
 
 const FOOTER_COLUMNS = [
   {
@@ -41,6 +42,7 @@ const FOOTER_COLUMNS = [
 ];
 
 const Footer = () => {
+  const { isDark, toggleTheme } = useTheme();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -84,6 +86,14 @@ const Footer = () => {
             <Globe className="w-3.5 h-3.5" />
             English · INR (₹)
           </span>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex items-center gap-1.5 rounded border border-gray-500 px-3 py-1 text-xs text-gray-300 hover:border-white hover:text-white transition cursor-pointer"
+          >
+            {isDark ? <Sun className="w-3.5 h-3.5 text-[#ff9900]" /> : <Moon className="w-3.5 h-3.5" />}
+            {isDark ? 'Light Mode' : 'Dark Mode'}
+          </button>
         </div>
         <p className="mt-4 text-[11px] text-gray-400">
           © {new Date().getFullYear()} Amazon Clone — Portfolio E-Commerce Project built with React, Vite &amp; Tailwind CSS.
