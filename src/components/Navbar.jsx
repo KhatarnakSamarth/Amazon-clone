@@ -1,232 +1,242 @@
-import logo from "../assets/logo.png";
-import locpinIcon from "../assets/loc-pin.png";
-import searchIcon from "../assets/search.png";
-import cartIcon from "../assets/cart.png";
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ChevronDown,
+  Heart,
+  MapPin,
+  Menu,
+  Package,
+  ShoppingCart,
+} from 'lucide-react';
+import logo from '../assets/logo.png';
+import { SUB_NAV_LINKS } from '../data/categories';
+import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
+import SearchBar from './SearchBar';
+import CategoryDrawer from './CategoryDrawer';
+import LocationModal from './LocationModal';
 
-const categories = [
-  "All",
-  "Alexa Skills",
-  "Books",
-  "Electronics",
-  "Fashion",
-  "Home & Kitchen",
-  "Mobiles",
-  "Sports",
-  "Toys",
-];
+const Navbar = () => {
+  const { user, isAuthenticated, location, openAuthModal, signOut } = useAuth();
+  const { summary } = useCart();
+  const { wishlistCount } = useWishlist();
 
-const secondaryNav = [
-  "Fresh",
-  "MiniTV",
-  "Sell",
-  "Best Sellers",
-  "Today's Deals",
-  "Mobiles",
-  "Customer Service",
-  "Electronics",
-  "Fashion",
-  "Prime",
-  "New Releases",
-  "Home & Kitchen",
-];
-
-export default function Navbar({ cartCount }) {
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isLocationOpen, setIsLocationOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 shadow-lg">
-      {/* Top Navbar */}
-      <div className="bg-[#131921] text-white">
-        {/* Mobile Layout */}
-        <div className="lg:hidden">
-          {/* Top Row */}
-          <div className="flex items-center justify-between px-3 py-2">
-            {/* Logo */}
-            <a href="/" className="flex items-center">
-              <img src={logo} alt="Amazon" className="h-8" />
-              <span className="mb-1 text-xs">.in</span>
-            </a>
+    <>
+      <header className="sticky top-0 z-30 w-full bg-[#131921] text-white shadow-md">
+        {/* Main Bar */}
+        <div className="mx-auto flex max-w-[1500px] items-center gap-2 sm:gap-3 px-2 sm:px-4 py-2">
+          {/* Logo */}
+          <Link
+            to="/"
+            className="flex items-center shrink-0 rounded border border-transparent hover:border-white px-1.5 py-1 transition"
+            aria-label="Amazon Clone Home"
+          >
+            <img
+              src={logo}
+              alt="Amazon"
+              className="h-7 sm:h-8 w-auto object-contain"
+            />
+            <span className="hidden sm:inline text-xs font-semibold text-white/90 ml-0.5 mt-1">
+              .in
+            </span>
+          </Link>
 
-            {/* Right Side */}
-            <div className="flex items-center gap-4">
-              {/* Account */}
-              <div className="cursor-pointer">
-                <span className="block text-[11px] text-gray-300">
-                  Hello, Sign in
-                </span>
-                <span className="text-sm font-bold">Account</span>
-              </div>
-
-              {/* Cart */}
-
-              <div className="relative flex cursor-pointer items-center rounded border border-transparent px-2 py-1 hover:border-white">
-                <div className="relative flex items-center">
-                  <img src={cartIcon} alt="Cart" />
-
-                  <span className={`absolute top-1 text-md font-bold text-[#FF9900] ${cartCount > 9 ? 'left-3.75' : 'left-4.75'
-                    }`}>
-                    {cartCount}
-                  </span>
-                </div>
-
-                <span className="-mb-1 -ml-1 text-sm font-bold">
-                  Cart
-                </span>
-              </div>
+          {/* Delivery Location */}
+          <button
+            type="button"
+            onClick={() => setIsLocationOpen(true)}
+            className="hidden lg:flex items-center gap-1 rounded border border-transparent hover:border-white px-2 py-1 text-left transition cursor-pointer shrink-0"
+          >
+            <MapPin className="w-4 h-4 text-white mt-2 shrink-0" />
+            <div className="leading-tight">
+              <p className="text-[11px] text-gray-300">Deliver to</p>
+              <p className="text-xs font-bold whitespace-nowrap">
+                {location.city} {location.pincode}
+              </p>
             </div>
-          </div>
-
-          {/* Search */}
-          <div className="px-3 pb-2">
-            <div className="flex h-11 overflow-hidden rounded-lg">
-              <input
-                type="text"
-                placeholder="Search Amazon.in"
-                className="w-full bg-white px-3 text-sm text-black outline-none"
-              />
-
-              <button className="flex w-14 items-center justify-center bg-[#FF9900]">
-                <img
-                  src={searchIcon}
-                  alt="Search"
-                  className="h-5 w-5"
-                />
-              </button>
-            </div>
-          </div>
-
-          {/* Location */}
-          <div className="flex items-center gap-1 bg-[#232f3e] px-3 py-2 sm:text-sm text-sx">
-            <img src={locpinIcon} alt="Location" className="w-4" />
-            <span>Delivering to Delhi 110001 - Update location</span>
-          </div>
-        </div>
-
-        {/* Desktop Layout */}
-        <div className="hidden lg:block">
-          <div className="flex h-15 items-center gap-1 px-3">
-            {/* Logo */}
-            <a
-              href="/"
-              className="rounded border border-transparent px-2 py-1 hover:border-white"
-            >
-              <div className="flex items-center">
-                <img src={logo} alt="Amazon" />
-                <span className="mb-1.5 text-xs">.in</span>
-              </div>
-            </a>
-
-            {/* Delivery */}
-            <div className="flex cursor-pointer items-end gap-1 rounded border border-transparent px-2 py-1 hover:border-white">
-              <img src={locpinIcon} alt="" className="-mr-1" />
-
-              <div className="flex flex-col">
-                <span className="text-[11px] text-gray-300">
-                  Delivering to Delhi 110001
-                </span>
-
-                <span className="text-[13px] font-bold">
-                  Update location
-                </span>
-              </div>
-            </div>
-
-            {/* Search */}
-            <div className="relative mx-2 flex h-10 flex-1 overflow-hidden rounded-md">
-              <select className="w-16 border-r border-gray-200 bg-gray-100 px-2 text-xs text-black outline-none">
-                {categories.map((cat) => (
-                  <option key={cat}>{cat}</option>
-                ))}
-              </select>
-
-              <input
-                type="text"
-                placeholder="Search Amazon.in"
-                className="w-full bg-white px-3 text-sm text-black outline-none"
-              />
-
-              <button className="flex w-14 items-center justify-center bg-[#FF9900] hover:bg-[#f3a847]">
-                <img
-                  src={searchIcon}
-                  alt="Search"
-                  className="h-5 w-5"
-                />
-              </button>
-            </div>
-
-            {/* Language */}
-            <div className="flex cursor-pointer items-center gap-1 rounded border border-transparent px-2 py-1 hover:border-white">
-              <img
-                src="https://flagcdn.com/w20/in.png"
-                alt="India"
-                className="h-4 w-5"
-              />
-
-              <span className="text-sm">EN</span>
-              <span className="text-xs">▾</span>
-            </div>
-
-            {/* Account */}
-            <div className="cursor-pointer rounded border border-transparent px-2 py-1 hover:border-white">
-              <span className="block text-[11px] text-gray-300">
-                Hello, Sign in
-              </span>
-
-              <span className="text-[13px] font-bold">
-                Account & Lists ▾
-              </span>
-            </div>
-
-            {/* Orders */}
-            <div className="cursor-pointer rounded border border-transparent px-2 py-1 hover:border-white">
-              <span className="block text-[11px] text-gray-300">
-                Returns
-              </span>
-
-              <span className="text-[13px] font-bold">
-                & Orders
-              </span>
-            </div>
-
-            {/* Cart */}
-            <div className="relative flex cursor-pointer items-center rounded border border-transparent px-2 py-1 hover:border-white">
-              <div className="relative flex items-center">
-                <img src={cartIcon} alt="Cart" />
-
-                <span className={`absolute top-1 text-md font-bold text-[#FF9900] ${cartCount > 9 ? 'left-3.75' : 'left-4.75'
-                  }`}>
-                  {cartCount}
-                </span>
-              </div>
-
-              <span className="-mb-1 -ml-1 text-sm font-bold">
-                Cart
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Secondary Navbar */}
-      <nav className="bg-[#232f3e] overflow-x-auto scrollbar-hide hidden md:block ">
-        <div className="flex min-w-max items-center">
-          <button className="whitespace-nowrap border border-transparent px-3 py-2 text-sm font-bold text-white hover:border-white">
-            All
           </button>
 
-          {secondaryNav.map((item) => (
-            <a
-              key={item}
-              href="#"
-              className={`whitespace-nowrap border border-transparent px-3 py-2 text-sm text-white hover:border-white ${item === "Prime"
-                ? "font-bold text-sky-400"
-                : ""
-                }`}
+          {/* Search Bar (desktop/tablet) */}
+          <div className="hidden md:flex flex-1 min-w-0">
+            <SearchBar />
+          </div>
+
+          {/* Right Controls */}
+          <div className="ml-auto flex items-center gap-1 sm:gap-2 shrink-0">
+            {/* Account & Lists Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setIsAccountOpen(true)}
+              onMouseLeave={() => setIsAccountOpen(false)}
             >
-              {item}
-            </a>
-          ))}
+              <button
+                type="button"
+                onClick={() => (isAuthenticated ? setIsAccountOpen((o) => !o) : openAuthModal())}
+                className="flex flex-col rounded border border-transparent hover:border-white px-2 py-1 text-left leading-tight transition cursor-pointer"
+              >
+                <span className="text-[11px] text-gray-300 whitespace-nowrap">
+                  Hello, {isAuthenticated ? user.name.split(' ')[0] : 'sign in'}
+                </span>
+                <span className="flex items-center gap-0.5 text-xs font-bold whitespace-nowrap">
+                  Account &amp; Lists
+                  <ChevronDown className="w-3 h-3" />
+                </span>
+              </button>
+
+              {isAccountOpen && (
+                <div className="absolute right-0 top-full z-40 w-56 rounded-md border border-gray-200 bg-white p-3 text-[#0f1111] shadow-xl">
+                  {!isAuthenticated ? (
+                    <div className="border-b border-gray-200 pb-3 text-center">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsAccountOpen(false);
+                          openAuthModal();
+                        }}
+                        className="w-full rounded-full bg-[#ffd814] hover:bg-[#f7ca00] py-1.5 text-xs font-medium text-[#0f1111] cursor-pointer"
+                      >
+                        Sign in
+                      </button>
+                      <p className="mt-1.5 text-[11px] text-gray-500">
+                        New customer? Click above to start.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="border-b border-gray-200 pb-2 mb-2">
+                      <p className="text-xs font-bold truncate">{user.name}</p>
+                      <p className="text-[11px] text-gray-500 truncate">{user.email}</p>
+                    </div>
+                  )}
+
+                  <ul className="space-y-1 text-xs">
+                    <li>
+                      <Link
+                        to="/account"
+                        onClick={() => setIsAccountOpen(false)}
+                        className="block rounded px-2 py-1.5 hover:bg-gray-100"
+                      >
+                        Your Account
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/orders"
+                        onClick={() => setIsAccountOpen(false)}
+                        className="flex items-center gap-2 rounded px-2 py-1.5 hover:bg-gray-100"
+                      >
+                        <Package className="w-3.5 h-3.5 text-gray-500" />
+                        Your Orders
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/wishlist"
+                        onClick={() => setIsAccountOpen(false)}
+                        className="flex items-center justify-between rounded px-2 py-1.5 hover:bg-gray-100"
+                      >
+                        <span className="flex items-center gap-2">
+                          <Heart className="w-3.5 h-3.5 text-gray-500" />
+                          Your Wish List
+                        </span>
+                        {wishlistCount > 0 && (
+                          <span className="rounded-full bg-gray-200 px-1.5 py-0.5 text-[10px] font-semibold">
+                            {wishlistCount}
+                          </span>
+                        )}
+                      </Link>
+                    </li>
+                    {isAuthenticated && (
+                      <li className="border-t border-gray-100 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            signOut();
+                            setIsAccountOpen(false);
+                          }}
+                          className="w-full rounded px-2 py-1.5 text-left text-red-600 hover:bg-red-50 cursor-pointer"
+                        >
+                          Sign Out
+                        </button>
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            {/* Returns & Orders */}
+            <Link
+              to="/orders"
+              className="hidden sm:flex flex-col rounded border border-transparent hover:border-white px-2 py-1 leading-tight transition"
+            >
+              <span className="text-[11px] text-gray-300">Returns</span>
+              <span className="text-xs font-bold whitespace-nowrap">&amp; Orders</span>
+            </Link>
+
+            {/* Cart */}
+            <Link
+              to="/cart"
+              className="flex items-center gap-1 rounded border border-transparent hover:border-white px-2 py-1 transition"
+              aria-label={`Shopping cart with ${summary.totalCount} items`}
+            >
+              <div className="relative flex items-center">
+                <ShoppingCart className="w-7 h-7" />
+                <span className="absolute -top-1.5 left-3.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#ff9900] px-1 text-[11px] font-bold text-[#131921]">
+                  {summary.totalCount}
+                </span>
+              </div>
+              <span className="hidden sm:inline text-xs font-bold mt-2">Cart</span>
+            </Link>
+          </div>
         </div>
-      </nav>
-    </header >
+
+        {/* Mobile Search Bar */}
+        <div className="md:hidden px-3 pb-2">
+          <SearchBar />
+        </div>
+
+        {/* Sub-Navbar */}
+        <nav
+          className="flex items-center gap-1 overflow-x-auto bg-[#232f3e] px-2 sm:px-4 py-1.5 text-xs font-medium text-white no-scrollbar"
+          aria-label="Primary categories"
+        >
+          <button
+            type="button"
+            onClick={() => setIsDrawerOpen(true)}
+            className="flex shrink-0 items-center gap-1 rounded border border-transparent hover:border-white px-2 py-1 font-bold transition cursor-pointer"
+          >
+            <Menu className="w-4 h-4" />
+            <span>All</span>
+          </button>
+
+          {SUB_NAV_LINKS.map((link) => (
+            <Link
+              key={link.label}
+              to={link.path}
+              className="shrink-0 whitespace-nowrap rounded border border-transparent hover:border-white px-2 py-1 transition"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      </header>
+
+      <CategoryDrawer
+        isOpen={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+      />
+      <LocationModal
+        isOpen={isLocationOpen}
+        onClose={() => setIsLocationOpen(false)}
+      />
+    </>
   );
-}
+};
+
+export default Navbar;
