@@ -12,6 +12,10 @@ const Cart = () => {
     items,
     savedForLater,
     appliedPromo,
+    giftWrap,
+    giftMessage,
+    setGiftWrap,
+    setGiftMessage,
     summary,
     removeFromCart,
     updateQuantity,
@@ -254,6 +258,28 @@ const Cart = () => {
               </div>
             </div>
 
+            {/* Gift Wrap Option */}
+            <div className="border-t border-gray-200 pt-3 space-y-2 text-xs">
+              <label className="flex items-center gap-2 cursor-pointer font-medium text-[#0f1111]">
+                <input
+                  type="checkbox"
+                  checked={giftWrap}
+                  onChange={(e) => setGiftWrap(e.target.checked)}
+                  className="accent-[#007185]"
+                />
+                Add gift wrap (+₹40)
+              </label>
+              {giftWrap && (
+                <input
+                  type="text"
+                  value={giftMessage}
+                  onChange={(e) => setGiftMessage(e.target.value)}
+                  placeholder="Optional gift message..."
+                  className="w-full rounded border border-gray-300 px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#007185]"
+                />
+              )}
+            </div>
+
             <div className="space-y-1.5 border-t border-gray-200 pt-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-gray-600">Subtotal</span>
@@ -263,6 +289,12 @@ const Cart = () => {
                 <div className="flex justify-between text-emerald-700 font-medium">
                   <span>Promo ({appliedPromo?.code})</span>
                   <span>-{formatPrice(summary.discount)}</span>
+                </div>
+              )}
+              {summary.giftWrapFee > 0 && (
+                <div className="flex justify-between text-gray-700">
+                  <span>Gift Wrap</span>
+                  <span>{formatPrice(summary.giftWrapFee)}</span>
                 </div>
               )}
               <div className="flex justify-between">
