@@ -69,11 +69,27 @@ const CategoryDrawer = ({ isOpen, onClose }) => {
               <ChevronRight className="w-4 h-4 text-gray-400" />
             </Link>
             <Link
-              to="/search?category=deals"
+              to="/deals"
               onClick={onClose}
               className="flex items-center justify-between px-6 py-2.5 hover:bg-gray-100"
             >
               <span>Today&apos;s Deals</span>
+              <ChevronRight className="w-4 h-4 text-gray-400" />
+            </Link>
+            <Link
+              to="/coupons"
+              onClick={onClose}
+              className="flex items-center justify-between px-6 py-2.5 hover:bg-gray-100"
+            >
+              <span>Coupons &amp; Offers</span>
+              <ChevronRight className="w-4 h-4 text-gray-400" />
+            </Link>
+            <Link
+              to="/compare"
+              onClick={onClose}
+              className="flex items-center justify-between px-6 py-2.5 hover:bg-gray-100"
+            >
+              <span>Compare Products</span>
               <ChevronRight className="w-4 h-4 text-gray-400" />
             </Link>
           </div>
