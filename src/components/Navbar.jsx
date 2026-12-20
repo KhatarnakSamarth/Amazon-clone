@@ -230,6 +230,19 @@ const Navbar = () => {
             <span>All</span>
           </button>
 
+          <Link
+            to="/deals"
+            className="shrink-0 whitespace-nowrap rounded border border-transparent hover:border-white px-2 py-1 text-[#febd69] font-semibold transition"
+          >
+            Deals Hub
+          </Link>
+          <Link
+            to="/coupons"
+            className="shrink-0 whitespace-nowrap rounded border border-transparent hover:border-white px-2 py-1 transition"
+          >
+            Coupons
+          </Link>
+
           {SUB_NAV_LINKS.map((link) => (
             <Link
               key={link.label}
