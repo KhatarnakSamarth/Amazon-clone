@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ToastContainer from './components/ToastContainer';
 import AuthModal from './components/AuthModal';
+import CompareBar from './components/CompareBar';
 import Home from './pages/Home';
 import ProductDetail from './pages/ProductDetail';
 import SearchResults from './pages/SearchResults';
@@ -14,6 +15,7 @@ import Checkout from './pages/Checkout';
 import Orders from './pages/Orders';
 import Wishlist from './pages/Wishlist';
 import Account from './pages/Account';
+import Compare from './pages/Compare';
 import NotFound from './pages/NotFound';
 
 const App = () => {
@@ -33,10 +35,12 @@ const App = () => {
                 <Route path="/orders" element={<Orders />} />
                 <Route path="/wishlist" element={<Wishlist />} />
                 <Route path="/account" element={<Account />} />
+                <Route path="/compare" element={<Compare />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
             <Footer />
+            <CompareBar />
             <AuthModal />
             <ToastContainer />
           </div>
