@@ -8,7 +8,7 @@ import { useToast } from '../context/ToastContext';
 import { formatPrice, maskCardNumber } from '../utils/formatters';
 
 const Checkout = () => {
-  const { summary, clearCart } = useCart();
+  const { summary, giftWrap, giftMessage, clearCart } = useCart();
   const { addresses, addAddress } = useAuth();
   const { placeOrder } = useOrders();
   const { showToast } = useToast();
@@ -123,6 +123,8 @@ const Checkout = () => {
       subtotal: summary.subtotal,
       discount: summary.discount,
       shipping: summary.shipping,
+      giftWrapFee: summary.giftWrapFee,
+      giftMessage: giftWrap ? giftMessage : '',
       total: summary.total,
     });
     clearCart();
@@ -420,6 +422,12 @@ const Checkout = () => {
                   <div className="flex justify-between text-emerald-700">
                     <span>Discount:</span>
                     <span>-{formatPrice(summary.discount)}</span>
+                  </div>
+                )}
+                {summary.giftWrapFee > 0 && (
+                  <div className="flex justify-between text-gray-700">
+                    <span>Gift Wrap:</span>
+                    <span>{formatPrice(summary.giftWrapFee)}</span>
                   </div>
                 )}
                 <div className="flex justify-between">
