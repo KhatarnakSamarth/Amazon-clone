@@ -5,14 +5,17 @@ import {
   Heart,
   MapPin,
   Menu,
+  Moon,
   Package,
   ShoppingCart,
+  Sun,
 } from 'lucide-react';
 import logo from '../assets/logo.png';
 import { SUB_NAV_LINKS } from '../data/categories';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { useTheme } from '../context/ThemeContext';
 import SearchBar from './SearchBar';
 import CategoryDrawer from './CategoryDrawer';
 import LocationModal from './LocationModal';
@@ -21,6 +24,7 @@ const Navbar = () => {
   const { user, isAuthenticated, location, openAuthModal, signOut } = useAuth();
   const { summary } = useCart();
   const { wishlistCount } = useWishlist();
+  const { isDark, toggleTheme } = useTheme();
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isLocationOpen, setIsLocationOpen] = useState(false);
@@ -178,6 +182,17 @@ const Navbar = () => {
               <span className="text-[11px] text-gray-300">Returns</span>
               <span className="text-xs font-bold whitespace-nowrap">&amp; Orders</span>
             </Link>
+
+            {/* Theme Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="flex h-9 w-9 items-center justify-center rounded border border-transparent hover:border-white text-white transition cursor-pointer"
+            >
+              {isDark ? <Sun className="w-4 h-4 text-[#ff9900]" /> : <Moon className="w-4 h-4" />}
+            </button>
 
             {/* Cart */}
             <Link
