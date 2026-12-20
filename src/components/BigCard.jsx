@@ -1,13 +1,49 @@
-import React from 'react'
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { getProductById } from '../data/products';
 
-const BigCard = ({title}) => {
+const BigCard = ({ title, ctaLabel = 'See more', ctaLink = '/search', productIds = [] }) => {
+  const items = productIds
+    .map((id) => getProductById(id))
+    .filter(Boolean)
+    .slice(0, 4);
+
   return (
-    <div className=" hover:-translate-y-1 z-1 flex flex-col gap-2 w-full justify-center sm:w-[47%] lg:w-1/4 p-4 bg-white rounded-xl">
-        <h2 className='font-bold'>{title}</h2>
-        <img src="https://picsum.photos/300/180" className='rounded w-full'/>
-        <span className='font-bold text-[#007185] text-xs sm:text-sm hover:text-[#c45500] hover:underline inline '>See More</span>
-    </div>
-  )
-}
+    <article className="flex flex-col justify-between bg-white p-4 sm:p-5 shadow-sm hover:shadow-md transition rounded-md">
+      <h2 className="text-base sm:text-lg font-bold text-[#0f1111] mb-3">
+        {title}
+      </h2>
 
-export default BigCard
+      <div className="grid grid-cols-2 gap-3 flex-1">
+        {items.map((item) => (
+          <Link
+            key={item.id}
+            to={`/product/${item.id}`}
+            className="group flex flex-col gap-1"
+          >
+            <div className="aspect-square overflow-hidden rounded bg-gray-100">
+              <img
+                src={item.images?.[0]}
+                alt={item.title}
+                loading="lazy"
+                className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <p className="text-[11px] sm:text-xs text-[#0f1111] line-clamp-1 group-hover:text-[#c45500]">
+              {item.brand}
+            </p>
+          </Link>
+        ))}
+      </div>
+
+      <Link
+        to={ctaLink}
+        className="mt-4 inline-block text-xs font-medium text-[#007185] hover:text-[#c45500] hover:underline"
+      >
+        {ctaLabel}
+      </Link>
+    </article>
+  );
+};
+
+export default BigCard;
