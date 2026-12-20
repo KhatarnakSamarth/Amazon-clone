@@ -1,87 +1,32 @@
-import React from "react";
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Tag } from 'lucide-react';
+import { PROMO_BANNERS } from '../data/banners';
 
-function AdBanner() {
-  const banners = [
-    {
-      title: "Grocery Deals",
-      description: "Fresh produce delivered in 2 hours",
-      buttonText: "Shop Fresh",
-      gradient: "from-emerald-500 via-green-500 to-lime-500",
-    },
-    {
-      title: "Amazon Pay",
-      description: "Pay bills & earn cashback",
-      buttonText: "Add Money",
-      gradient: "from-blue-500 via-cyan-500 to-sky-500",
-    },
-    {
-      title: "Books & Audible",
-      description: "3 months of Audible free for Prime",
-      buttonText: "Start Reading",
-      gradient: "from-purple-500 via-fuchsia-500 to-pink-500",
-    },
-  ];
+const AdBanner = ({ variant = 0 }) => {
+  const banner = PROMO_BANNERS[variant % PROMO_BANNERS.length];
 
   return (
-    <section className="w-full sm:px-4 pb-4 pt-10">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {banners.map((banner, index) => (
-          <div
-            key={index}
-            className={`
-              z-1
-              bg-linear-to-r ${banner.gradient}
-              rounded-xl
-              p-4 sm:p-5
-              text-white
-              shadow-md
-              hover:shadow-xl
-              hover:-translate-y-1
-              transition-all
-              duration-300
-              flex
-              items-center
-              md:items-start
-              sm:flex-row
-              md:flex-col
-              flex-col
-              justify-between
-              min-h-37.5
-              md:flex-nowrap
-            `}
-          >
-            <div>
-              <h3 className="text-lg sm:text-xl font-bold mb-2">
-                {banner.title}
-              </h3>
-
-              <p className="text-sm sm:text-base text-white/90">
-                {banner.description}
-              </p>
-            </div>
-
-            <button
-              className="
-                mt-4
-                w-fit
-                bg-white/20
-                backdrop-blur-sm
-                hover:bg-white/30
-                px-4
-                py-2
-                rounded-lg
-                text-sm
-                font-medium
-                transition
-              "
-            >
-              {banner.buttonText}
-            </button>
-          </div>
-        ))}
+    <Link
+      to={banner.link}
+      className={`group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-lg bg-gradient-to-r ${banner.bgClass} px-6 py-5 sm:px-8 sm:py-6 text-white shadow-sm hover:shadow-md transition`}
+    >
+      <div>
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#ff9900] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#131921]">
+          <Tag className="w-3 h-3" />
+          {banner.badge}
+        </span>
+        <h3 className="mt-2 text-lg sm:text-2xl font-bold">{banner.title}</h3>
+        <p className="mt-1 text-xs sm:text-sm text-gray-200">
+          {banner.subtitle}
+        </p>
       </div>
-    </section>
+      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-[#131921] group-hover:bg-[#ffd814] transition">
+        {banner.cta}
+        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+      </span>
+    </Link>
   );
-}
+};
 
 export default AdBanner;
