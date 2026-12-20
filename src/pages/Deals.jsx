@@ -86,7 +86,7 @@ const Deals = () => {
 
       {/* Deals Grid */}
       <div className="mx-auto max-w-[1440px] px-4 pt-6">
-        <p className="mb-4 text-xs text-gray-600">
+        <p className="mb-4 text-xs text-gray-600" aria-live="polite">
           Showing <strong>{deals.length}</strong> active deals
         </p>
         {deals.length === 0 ? (
