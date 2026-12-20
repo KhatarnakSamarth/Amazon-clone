@@ -4,6 +4,7 @@ import {
   Check,
   ChevronRight,
   Heart,
+  Scale,
   ShieldCheck,
   ShoppingCart,
   ThumbsUp,
@@ -14,6 +15,7 @@ import { getProductById, getRelatedProducts } from '../data/products';
 import { getSeedReviewsForProduct } from '../data/reviews';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { useCompare } from '../context/CompareContext';
 import { useToast } from '../context/ToastContext';
 import { useRecentlyViewed } from '../hooks/useRecentlyViewed';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -31,6 +33,7 @@ const ProductDetail = () => {
 
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
+  const { isInCompare, toggleCompare } = useCompare();
   const { showToast } = useToast();
   const { trackProduct } = useRecentlyViewed();
 
@@ -388,6 +391,23 @@ const ProductDetail = () => {
             >
               <Zap className="w-4 h-4" />
               Buy Now
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                const { added, limitReached } = toggleCompare(product);
+                if (limitReached) showToast('Max 4 products can be compared.', 'error');
+                else showToast(added ? 'Added to Compare' : 'Removed from Compare', 'info');
+              }}
+              className={`flex w-full items-center justify-center gap-2 rounded-lg border py-2 text-xs font-medium cursor-pointer ${
+                isInCompare(product.id)
+                  ? 'border-[#007185] bg-[#007185] text-white'
+                  : 'border-gray-300 text-[#0f1111] hover:bg-gray-50'
+              }`}
+            >
+              <Scale className="w-4 h-4" />
+              {isInCompare(product.id) ? 'Added to Compare' : 'Add to Compare'}
             </button>
 
             <button
