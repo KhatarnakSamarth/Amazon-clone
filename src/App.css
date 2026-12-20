@@ -1,1 +1,10 @@
-@import "tailwindcss";
+/* Standardized theme custom properties */
+:root {
+  --amazon-navy: #131921;
+  --amazon-navy-light: #232f3e;
+  --amazon-amber: #febd69;
+  --amazon-yellow: #ffd814;
+  --amazon-orange: #ffa41c;
+  --amazon-teal: #007185;
+  --amazon-price: #cc0c39;
+}
