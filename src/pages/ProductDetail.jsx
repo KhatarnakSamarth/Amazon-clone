@@ -24,6 +24,7 @@ import { formatDeliveryDate, formatPrice } from '../utils/formatters';
 import StarRating from '../components/StarRating';
 import PrimeBadge from '../components/PrimeBadge';
 import ProductCarouselCard from '../components/ProductCarouselCard';
+import ProductQA from '../components/ProductQA';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -591,6 +592,9 @@ const ProductDetail = () => {
           </div>
         </div>
       </section>
+
+      {/* Customer Q&A */}
+      <ProductQA productId={product.id} />
 
       {/* Related Products */}
       <div className="mx-auto max-w-[1440px] px-4 mt-10">
