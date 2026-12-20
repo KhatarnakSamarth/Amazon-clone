@@ -1,66 +1,96 @@
-import React from 'react'
-import logo from "../assets/logo.png"
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Globe } from 'lucide-react';
+import logo from '../assets/logo.png';
+
+const FOOTER_COLUMNS = [
+  {
+    title: 'Get to Know Us',
+    links: [
+      { label: 'About Amazon Clone', to: '/' },
+      { label: 'Electronics Catalog', to: '/search?category=electronics' },
+      { label: 'Gaming Hub', to: '/search?category=gaming' },
+      { label: 'Home & Kitchen', to: '/search?category=home' },
+    ],
+  },
+  {
+    title: 'Connect with Us',
+    links: [
+      { label: 'GitHub', to: '/' },
+      { label: 'Today’s Deals', to: '/search?category=deals' },
+      { label: 'Best Sellers', to: '/search?sort=rating' },
+    ],
+  },
+  {
+    title: 'Make Money with Us',
+    links: [
+      { label: 'Sell on Amazon', to: '/account' },
+      { label: 'Become an Affiliate', to: '/account' },
+      { label: 'Fulfilment by Amazon', to: '/account' },
+    ],
+  },
+  {
+    title: 'Let Us Help You',
+    links: [
+      { label: 'Your Account', to: '/account' },
+      { label: 'Your Orders', to: '/orders' },
+      { label: 'Your Wish List', to: '/wishlist' },
+      { label: 'Shopping Cart', to: '/cart' },
+    ],
+  },
+];
 
 const Footer = () => {
-    return (
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-        <footer>
-            <div class="bg-[#37475A] h-12 flex justify-center items-center text-white text-sm">
-                <p>Back to top</p>
-            </div>
+  return (
+    <footer className="bg-[#232f3e] text-white">
+      <button
+        type="button"
+        onClick={scrollToTop}
+        className="w-full bg-[#37475a] hover:bg-[#485769] py-3 text-center text-xs font-medium text-white transition cursor-pointer"
+      >
+        Back to top
+      </button>
 
-            <div class="bg-[#232F3E] text-[#DDDDDD] text-sm flex justify-evenly text-center py-10 flex-col gap-5 px-4 sm:flex-row sm:text-left">
-                <ul class="space-y-2.5">
-                    <li class="font-bold text-base text-white">Get to Know Us</li>
-                    <li>Careers</li>
-                    <li>Blog</li>
-                    <li>About Amazon</li>
-                    <li>Investor Relations</li>
-                    <li>Amazon Devices</li>
-                    <li>Amazon Science</li>
-                </ul>
-                <ul class="space-y-2.5">
-                    <li class="text-base font-bold text-white">Make Money with Us</li>
-                    <li>Sell products on Amazon</li>
-                    <li>Sell on Amazon Business</li>
-                    <li>Sell apps on Amazon</li>
-                    <li>Become an Affiliate</li>
-                    <li>Advertise Your Products</li>
-                    <li>Self-Publish with Us</li>
-                    <li>Host an Amazon Hub</li>
-                    <li>See More Make Money with Us</li>
-                </ul>
+      <div className="mx-auto max-w-[1200px] px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-xs">
+        {FOOTER_COLUMNS.map((col) => (
+          <div key={col.title}>
+            <h3 className="text-sm font-bold text-white mb-3">{col.title}</h3>
+            <ul className="space-y-2 text-gray-300">
+              {col.links.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.to}
+                    className="hover:text-white hover:underline transition"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
 
-                <ul class="space-y-2.5">
-                    <li class="text-base font-bold text-white">Amazon Payment Products</li>
-                    <li>Amazon Business Card</li>
-                    <li>Shop with Points</li>
-                    <li>Reload Your Balance</li>
-                    <li>Amazon Currency Converter</li>
-                </ul>
+      <div className="border-t border-white/10 bg-[#131921] px-4 py-6 text-center">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-6">
+          <Link to="/">
+            <img src={logo} alt="Amazon" className="h-7 w-auto object-contain" />
+          </Link>
+          <span className="inline-flex items-center gap-1.5 rounded border border-gray-500 px-3 py-1 text-xs text-gray-300">
+            <Globe className="w-3.5 h-3.5" />
+            English · INR (₹)
+          </span>
+        </div>
+        <p className="mt-4 text-[11px] text-gray-400">
+          © {new Date().getFullYear()} Amazon Clone — Portfolio E-Commerce Project built with React, Vite &amp; Tailwind CSS.
+        </p>
+      </div>
+    </footer>
+  );
+};
 
-                <ul class="space-y-2.5">
-                    <li class="text-base font-bold text-white">Let Us Help You</li>
-                    <li>Amazon and COVID-19</li>
-                    <li>Your Account</li>
-                    <li>Your Orders</li>
-                    <li>Shipping Rates & Policies</li>
-                    <li>Returns & Replacements</li>
-                    <li>Manage Your Content and Devices</li>
-                    <li>Amazon Assistant</li>
-                    <li>Help</li>
-                </ul>
-            </div>
-
-            <div className="w-full h-20 bg-amazon_light text-gray-300 flex-wrap flex items-center justify-center gap-4 bg-[#232f3e]">
-                <img className="w-24" src={logo} alt="logo" />
-                <p className="text-[0.6rem] sm:text-sm -mt-4 text-wrap text-center hover:text-white hover:underline decoration-1 cursor-pointer duration-300">
-                    All rights reserved | Amazon.com, Inc. or its affiliates          
-                </p>
-            </div>
-
-        </footer>
-    )
-}
-
-export default Footer
+export default Footer;
