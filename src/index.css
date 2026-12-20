@@ -50,3 +50,11 @@ html.dark .border-gray-200,
 html.dark .border-gray-300 {
   border-color: #334155 !important;
 }
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #334155;
+}
