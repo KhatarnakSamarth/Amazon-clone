@@ -81,6 +81,8 @@ const Navbar = () => {
             >
               <button
                 type="button"
+                aria-expanded={isAccountOpen}
+                aria-haspopup="menu"
                 onClick={() => (isAuthenticated ? setIsAccountOpen((o) => !o) : openAuthModal())}
                 className="flex flex-col rounded border border-transparent hover:border-white px-2 py-1 text-left leading-tight transition cursor-pointer"
               >
@@ -223,6 +225,8 @@ const Navbar = () => {
         >
           <button
             type="button"
+            aria-expanded={isDrawerOpen}
+            aria-label="Open all categories menu"
             onClick={() => setIsDrawerOpen(true)}
             className="flex shrink-0 items-center gap-1 rounded border border-transparent hover:border-white px-2 py-1 font-bold transition cursor-pointer"
           >
