@@ -8,6 +8,7 @@ import { useToast } from '../context/ToastContext';
 import { formatPrice } from '../utils/formatters';
 import StarRating from './StarRating';
 import PrimeBadge from './PrimeBadge';
+import ProductImage from './ProductImage';
 
 const ProductCard = ({ product, onQuickView }) => {
   const { addToCart } = useCart();
@@ -103,10 +104,9 @@ const ProductCard = ({ product, onQuickView }) => {
         className="flex flex-1 flex-col"
       >
         <div className="relative aspect-square w-full overflow-hidden rounded bg-gray-50 mb-3">
-          <img
+          <ProductImage
             src={product.images?.[0]}
             alt={product.title}
-            loading="lazy"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </div>
