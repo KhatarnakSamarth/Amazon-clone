@@ -1,0 +1,66 @@
+export const CATEGORIES = [
+  {
+    id: 'all',
+    name: 'All Categories',
+    slug: 'all',
+    description: 'Browse our entire catalog across departments.',
+    image: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=400&q=80',
+  },
+  {
+    id: 'electronics',
+    name: 'Electronics',
+    slug: 'electronics',
+    description: 'Audio, smartwatches, cameras, laptops, and accessories.',
+    image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80',
+  },
+  {
+    id: 'fashion',
+    name: 'Fashion',
+    slug: 'fashion',
+    description: 'Apparel, footwear, watches, and everyday essentials.',
+    image: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&q=80',
+  },
+  {
+    id: 'home',
+    name: 'Home & Kitchen',
+    slug: 'home',
+    description: 'Appliances, cookware, lighting, and home decor.',
+    image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&q=80',
+  },
+  {
+    id: 'books',
+    name: 'Books',
+    slug: 'books',
+    description: 'Bestsellers, tech guides, fiction, and self-development.',
+    image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80',
+  },
+  {
+    id: 'gaming',
+    name: 'Gaming',
+    slug: 'gaming',
+    description: 'Consoles, controllers, mechanical keyboards, and headsets.',
+    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&q=80',
+  },
+  {
+    id: 'deals',
+    name: "Today's Deals",
+    slug: 'deals',
+    description: 'Limited-time lightning deals and steep discounts.',
+    image: 'https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=400&q=80',
+  },
+];
+
+export const SUB_NAV_LINKS = [
+  { label: 'Fresh', path: '/search?category=home' },
+  { label: 'MX Player', path: '/search?category=electronics' },
+  { label: 'Sell', path: '/account' },
+  { label: 'Best Sellers', path: '/search?sort=rating' },
+  { label: "Today's Deals", path: '/search?category=deals' },
+  { label: 'Mobiles', path: '/search?q=phone' },
+  { label: 'Electronics', path: '/search?category=electronics' },
+  { label: 'Fashion', path: '/search?category=fashion' },
+  { label: 'Home & Kitchen', path: '/search?category=home' },
+  { label: 'Books', path: '/search?category=books' },
+  { label: 'Gaming', path: '/search?category=gaming' },
+  { label: 'Customer Service', path: '/account' },
+];
