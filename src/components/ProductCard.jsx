@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, Heart, ShoppingCart } from 'lucide-react';
+import { Eye, Heart, Scale, ShoppingCart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { useCompare } from '../context/CompareContext';
 import { useToast } from '../context/ToastContext';
 import { formatPrice } from '../utils/formatters';
 import StarRating from './StarRating';
@@ -11,11 +12,13 @@ import PrimeBadge from './PrimeBadge';
 const ProductCard = ({ product, onQuickView }) => {
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
+  const { isInCompare, toggleCompare } = useCompare();
   const { showToast } = useToast();
 
   if (!product) return null;
 
   const wishlisted = isInWishlist(product.id);
+  const compared = isInCompare(product.id);
 
   const handleAdd = (e) => {
     e.preventDefault();
@@ -29,6 +32,17 @@ const ProductCard = ({ product, onQuickView }) => {
     e.stopPropagation();
     const added = toggleWishlist(product);
     showToast(added ? 'Saved to Wish List' : 'Removed from Wish List', 'info');
+  };
+
+  const handleCompare = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const { added, limitReached } = toggleCompare(product);
+    if (limitReached) {
+      showToast('You can compare up to 4 products at a time.', 'error');
+    } else {
+      showToast(added ? 'Added to Compare' : 'Removed from Compare', 'info');
+    }
   };
 
   const handleQuickView = (e) => {
@@ -52,6 +66,18 @@ const ProductCard = ({ product, onQuickView }) => {
               wishlisted ? 'fill-red-500 text-red-500' : 'text-gray-600'
             }`}
           />
+        </button>
+        <button
+          type="button"
+          onClick={handleCompare}
+          aria-label={compared ? 'Remove from compare' : 'Add to compare'}
+          className={`flex h-8 w-8 items-center justify-center rounded-full shadow border cursor-pointer ${
+            compared
+              ? 'bg-[#007185] border-[#007185] text-white'
+              : 'bg-white/95 border-gray-200 text-gray-600 hover:bg-gray-50'
+          }`}
+        >
+          <Scale className="w-4 h-4" />
         </button>
         {onQuickView && (
           <button
