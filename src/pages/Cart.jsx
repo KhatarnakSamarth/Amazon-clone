@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { formatPrice } from '../utils/formatters';
 import PrimeBadge from '../components/PrimeBadge';
+import ProductImage from '../components/ProductImage';
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -92,7 +93,7 @@ const Cart = () => {
                         to={`/product/${item.id}`}
                         className="h-28 w-28 shrink-0 overflow-hidden rounded bg-gray-50 border border-gray-200"
                       >
-                        <img
+                        <ProductImage
                           src={item.image}
                           alt={item.title}
                           className="h-full w-full object-cover"
