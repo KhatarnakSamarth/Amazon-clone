@@ -54,3 +54,21 @@ npm run preview
 
 - `AMAZON10` — 10% off orders over ₹1,000
 - `PRIME20` — 20% off Prime orders over ₹2,000
+
+## Testing
+
+```bash
+npm test
+```
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `/` | Focus search bar |
+| `g` then `h` | Go to Home |
+| `g` then `c` | Go to Shopping Cart |
+| `g` then `o` | Go to Orders |
+| `g` then `d` | Go to Deals Hub |
+| `?` | Toggle shortcuts help modal |
+| `Esc` | Close active modal or drawer |
