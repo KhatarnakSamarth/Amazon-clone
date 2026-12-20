@@ -12,6 +12,7 @@ const PROMO_CODES = {
 const FREE_SHIPPING_THRESHOLD = 499;
 const SHIPPING_FEE = 49;
 const TAX_RATE = 0.18;
+const GIFT_WRAP_FEE = 40;
 
 export const CartProvider = ({ children }) => {
   const [items, setItems] = useLocalStorage(STORAGE_KEYS.CART, []);
@@ -20,6 +21,8 @@ export const CartProvider = ({ children }) => {
     []
   );
   const [appliedPromo, setAppliedPromo] = useState(null);
+  const [giftWrap, setGiftWrap] = useState(false);
+  const [giftMessage, setGiftMessage] = useState('');
 
   const addToCart = useCallback(
     (product, quantity = 1, selectedVariants = {}) => {
@@ -131,6 +134,8 @@ export const CartProvider = ({ children }) => {
   const clearCart = useCallback(() => {
     setItems([]);
     setAppliedPromo(null);
+    setGiftWrap(false);
+    setGiftMessage('');
   }, [setItems]);
 
   const applyPromoCode = useCallback(
@@ -174,7 +179,8 @@ export const CartProvider = ({ children }) => {
         : 0;
     const taxable = Math.max(0, subtotal - discount);
     const tax = Math.round(taxable * TAX_RATE);
-    const total = taxable + shipping;
+    const giftWrapFee = giftWrap && subtotal > 0 ? GIFT_WRAP_FEE : 0;
+    const total = taxable + shipping + giftWrapFee;
     const freeShippingRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
     return {
@@ -184,12 +190,13 @@ export const CartProvider = ({ children }) => {
       shipping,
       discount,
       tax,
+      giftWrapFee,
       total,
       freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
       freeShippingRemaining,
       selectedItems,
     };
-  }, [items, appliedPromo]);
+  }, [items, appliedPromo, giftWrap]);
 
   return (
     <CartContext.Provider
@@ -197,6 +204,10 @@ export const CartProvider = ({ children }) => {
         items,
         savedForLater,
         appliedPromo,
+        giftWrap,
+        giftMessage,
+        setGiftWrap,
+        setGiftMessage,
         summary,
         addToCart,
         removeFromCart,
