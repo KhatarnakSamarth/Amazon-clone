@@ -605,6 +605,28 @@ const ProductDetail = () => {
           products={related}
         />
       </div>
+
+      {/* Sticky Mini Buy Bar (mobile/compact quick action) */}
+      <div className="sticky bottom-0 z-20 border-t border-gray-200 bg-white/95 px-4 py-2.5 shadow-lg backdrop-blur sm:hidden">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate text-xs font-medium text-[#0f1111]">
+              {product.title}
+            </p>
+            <p className="text-sm font-bold text-[#0f1111]">
+              {formatPrice(product.price)}
+            </p>
+          </div>
+          <button
+            type="button"
+            disabled={!product.inStock}
+            onClick={handleAddToCart}
+            className="shrink-0 rounded-full bg-[#ffd814] hover:bg-[#f7ca00] disabled:bg-gray-200 px-4 py-2 text-xs font-semibold text-[#0f1111] cursor-pointer"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
     </div>
   );
 };
