@@ -4,6 +4,7 @@ import { Package, Printer, RotateCcw } from 'lucide-react';
 import { ORDER_STEPS, useOrders } from '../context/OrderContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
+import ProductImage from '../components/ProductImage';
 import { formatOrderDate, formatPrice } from '../utils/formatters';
 
 const Orders = () => {
@@ -52,6 +53,14 @@ const Orders = () => {
                       {formatPrice(order.total)}
                     </p>
                   </div>
+                  {order.giftWrapFee > 0 && (
+                    <div>
+                      <p className="uppercase text-[10px]">Gift Wrap</p>
+                      <p className="font-semibold text-[#0f1111]">
+                        {formatPrice(order.giftWrapFee)}
+                      </p>
+                    </div>
+                  )}
                   <div>
                     <p className="uppercase text-[10px]">Ship to</p>
                     <p className="font-semibold text-[#0f1111]">
@@ -137,7 +146,7 @@ const Orders = () => {
                       key={item.cartKey || item.id}
                       className="flex flex-col sm:flex-row items-start sm:items-center gap-4 py-3"
                     >
-                      <img
+                      <ProductImage
                         src={item.image}
                         alt={item.title}
                         className="h-20 w-20 rounded object-cover bg-gray-100"
