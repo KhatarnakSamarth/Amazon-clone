@@ -7,6 +7,7 @@ import { useToast } from '../context/ToastContext';
 import { formatPrice } from '../utils/formatters';
 import StarRating from '../components/StarRating';
 import PrimeBadge from '../components/PrimeBadge';
+import ProductImage from '../components/ProductImage';
 
 const Compare = () => {
   const { compareItems, removeFromCompare, clearCompare } = useCompare();
@@ -81,7 +82,7 @@ const Compare = () => {
                         <X className="w-4 h-4" />
                       </button>
                       <Link to={`/product/${item.id}`} className="block pr-6">
-                        <img
+                        <ProductImage
                           src={item.images?.[0] || item.image}
                           alt={item.title}
                           className="h-32 w-full rounded bg-gray-50 object-cover mb-3"
