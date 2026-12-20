@@ -84,7 +84,7 @@ const SearchResults = () => {
       {/* Top Results Bar */}
       <div className="border-b border-gray-200 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs sm:text-sm text-[#0f1111]">
+          <p className="text-xs sm:text-sm text-[#0f1111]" aria-live="polite">
             <strong>{filtered.length}</strong> results
             {query ? (
               <>
