@@ -4,6 +4,11 @@ A production-style Amazon e-commerce clone built with **React 19**, **Vite 8**, 
 
 ## Features
 
+- **Product Comparison**: Add up to 4 products to the floating comparison bar and view side-by-side specs, highlighting the lowest price and highest rating at `/compare`.
+- **Deals Hub & Coupons**: Filter Lightning Deals by category and discount tier at `/deals`, and copy/apply promo codes at `/coupons`.
+- **Dark Mode**: System-aware theme toggle persisted in `localStorage`.
+- **Keyboard Shortcuts**: Press `/` to focus search, `g h` for Home, `g c` for Cart, `g o` for Orders, `g d` for Deals, and `?` for the shortcuts help dialog.
+- **Automated Testing**: Unit and component tests powered by Vitest and React Testing Library (`npm test`).
 - **Homepage**: Auto-playing hero carousel with pause-on-hover, 2×2 category deal cards, Today's Deals countdown timer, horizontal product carousels, promo banners, and recently viewed tracking.
 - **Sticky Navbar & Mega-Menu**: Interactive delivery location modal (city/pincode), debounced live search bar with keyboard navigation (`ArrowUp`/`ArrowDown`/`Enter`/`/` shortcut), recent searches history, account hover dropdown, live cart badge, and slide-out category drawer (`ESC` to close).
 - **Product Detail Page (PDP)**: Multi-image gallery with hover-zoom lens, variant selectors (color/size/storage/format), Buy Box with quantity and Prime delivery estimate, technical specifications table, customer review breakdown & rating filter, and interactive review submission form.
